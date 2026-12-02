@@ -1,0 +1,58 @@
+{
+  "slug": "20261202-9x16-35-not-giving-up",
+  "model_id": "eleven_v4",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "language_code": "zh",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75
+  },
+  "gap_s": 0.25,
+  "segments": [
+    {
+      "id": "S01",
+      "text": "人到三十五岁，失业后最可怕的是什么？"
+    },
+    {
+      "id": "S02",
+      "text": "不是没有收入，而是你渐渐失去了，对生活的掌控感。"
+    },
+    {
+      "id": "S03",
+      "text": "每天睡到中午，醒来就刷手机。招聘软件打开又关掉，朋友圈也不敢发。"
+    },
+    {
+      "id": "S04",
+      "text": "明明一天什么都没做，却觉得特别累。"
+    },
+    {
+      "id": "S05",
+      "text": "以前那个雷厉风行、对未来充满期待的自己，好像消失了。"
+    },
+    {
+      "id": "S06",
+      "text": "长期的挫败和不确定，正在一点点消耗你的心力。太久没有正向反馈，连努力本身，都需要很大的勇气。"
+    },
+    {
+      "id": "S07",
+      "text": "所以，别急着翻盘，也别逼自己逆袭。"
+    },
+    {
+      "id": "S08",
+      "text": "明天早点起床，洗个澡，出门走一走，认真完成一件小事。"
+    },
+    {
+      "id": "S09",
+      "text": "心力不是等恢复了才行动，而是在一次次小小的行动中，慢慢恢复。"
+    },
+    {
+      "id": "S10",
+      "text": "三十五岁，不过是人生的上半场。行业的退潮，不代表你人生的退潮。"
+    },
+    {
+      "id": "S11",
+      "text": "你只是暂时失去了工作，别因此，放弃了自己。"
+    }
+  ],
+  "_note": "Audio generated with local IndexTTS (voice glen_voice) because ElevenLabs credits ran out; texts below are what was spoken. Re-run with ElevenLabs by restoring audio tags if wanted."
+}

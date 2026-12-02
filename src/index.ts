@@ -7,6 +7,7 @@ import {Ep03AboutToLeave, EP03_FRAMES} from './videos/ep03-about-to-leave';
 import {Ep04DidntCatchThat, EP04_FRAMES} from './videos/ep04-didnt-catch-that';
 import {Ep05WhatShouldIEat, EP05_FRAMES} from './videos/ep05-what-should-i-eat';
 import {Ep03AboutToLeaveYT, EP03YT_FRAMES} from './videos/ep03-about-to-leave-yt';
+import {Ep35NotGivingUp, EP_35_FRAMES} from './videos/20261202-9x16-35-not-giving-up';
 import {Ep05WhatShouldIEatYT, EP05YT_FRAMES} from './videos/ep05-what-should-i-eat-yt';
 
 const Root: React.FC = () =>
@@ -14,6 +15,7 @@ const Root: React.FC = () =>
     React.Fragment,
     null,
     React.createElement(Composition, {id: 'Demo', component: Demo, durationInFrames: 300, fps: 30, width: 1920, height: 1080}),
+    React.createElement(Composition, {id: 'Ep35NotGivingUp', component: Ep35NotGivingUp, durationInFrames: EP_35_FRAMES, fps: 30, width: 1080, height: 1920}),
     React.createElement(Composition, {id: 'Ep05WhatShouldIEat', component: Ep05WhatShouldIEat, durationInFrames: EP05_FRAMES, fps: 30, width: 1080, height: 1920}),
     React.createElement(Composition, {id: 'Ep05WhatShouldIEatYT', component: Ep05WhatShouldIEatYT, durationInFrames: EP05YT_FRAMES, fps: 30, width: 1920, height: 1080}),
     React.createElement(Composition, {id: 'Ep04DidntCatchThat', component: Ep04DidntCatchThat, durationInFrames: EP04_FRAMES, fps: 30, width: 1080, height: 1920}),
