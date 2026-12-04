@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Easing, interpolate, interpolateColors, Sequence, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Easing, interpolate, interpolateColors, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Character, Shape} from '../Character';
 import {Expression} from '../Face';
 import {C, FONT} from '../theme';
@@ -7,6 +7,7 @@ import {LEAD_IN_S, sceneWindow, timelineFrames, VoiceTimeline, VoiceTrack} from 
 import {ArcText} from '../lib/ArcText';
 import {TopBanner} from '../lib/TopBanner';
 import {ZhSubs} from '../lib/ZhSubs';
+import {Sfx} from '../lib/Sfx';
 import {blinkAt, breathe, landing, pulse} from '../lib/motion';
 import {LilyPad, Lotus, Meteor, RainCloud, Star} from '../props/Nature';
 import timeline from '../../public/audio/zh01-life-sometimes-hard/timeline.json';
@@ -55,8 +56,9 @@ const PushUp: React.FC<{f: number; from: number; dur?: number; color: string}> =
   return <path d={`M -40 ${y + 60} Q ${W / 2} ${y - 60} ${W + 40} ${y + 60} L ${W + 40} ${H + 40} L -40 ${H + 40} Z`} fill={color} />;
 };
 
+/** The one protagonist: the pink triangle that climbs the stairs in S01. */
 const Hero: React.FC<{x?: number; y: number; size?: number; expression: Expression; squash?: number; look?: {x: number; y: number}; blink?: number; rotate?: number}> = ({x = 540, size = 250, ...p}) => (
-  <Character shape="circle" w={size} h={size} color={C.pink} shade={C.pinkShade} x={x} faceSize={size * 0.56} {...p} />
+  <Character shape="triangle" w={size * 0.95} h={size} color={C.pink} shade={C.pinkShade} x={x} faceSize={size * 0.46} {...p} />
 );
 
 const STARS = [
@@ -122,9 +124,7 @@ const CROWD: Crowd[] = [
   {shape: 'capsule', x: 1040, y: 860, w: 230, h: 400, color: C.blue, shade: C.blueShade, rot: -10, expr: 'look'},
   {shape: 'triangle', x: 170, y: 1200, w: 300, h: 290, color: C.green, shade: C.greenShade, rot: -6, expr: 'strained'},
   {shape: 'circle', x: 930, y: 1180, w: 270, h: 270, color: C.orange, shade: C.orangeShade, rot: 0, expr: 'strained'},
-  {shape: 'halfPill', x: 290, y: 650, w: 220, h: 270, color: C.lightBlue, shade: C.lightBlueShade, rot: 14, expr: 'look'},
   {shape: 'dome', x: 790, y: 640, w: 310, h: 220, color: C.yellow, shade: C.yellowShade, rot: -12, expr: 'strained'},
-  {shape: 'roundRect', x: 540, y: 560, w: 200, h: 160, color: C.red, shade: C.redShade, rot: 4, expr: 'strained'},
 ];
 
 const CrowdLayer: React.FC<{f: number; inAt: number; outAt?: number}> = ({f, inAt, outAt}) => {
@@ -147,9 +147,7 @@ const CrowdLayer: React.FC<{f: number; inAt: number; outAt?: number}> = ({f, inA
   );
 };
 
-const METEORS = [
-  {x: 180, land: at(4.55)}, {x: 880, land: at(4.8)}, {x: 330, land: at(5.05)}, {x: 760, land: at(5.3)}, {x: 110, land: at(5.55)}, {x: 980, land: at(5.8)},
-];
+const METEORS = [{x: 180, land: at(4.6)}, {x: 880, land: at(5.0)}, {x: 300, land: at(5.4)}, {x: 800, land: at(5.8)}];
 const FALL = 14;
 
 const Scene2: React.FC = () => {
@@ -160,7 +158,7 @@ const Scene2: React.FC = () => {
   let shake = 0;
   METEORS.forEach((m) => {
     const d = f - (m.land - S2.from);
-    if (d >= 0 && d < 10) shake += 14 * (1 - d / 10) * Math.sin(d * 2.4);
+    if (d >= 0 && d < 10) shake += 7 * (1 - d / 10) * Math.sin(d * 2.4);
   });
   const sun = interpolate(f, [JB, MR + 12], [0, 560], {...clamp, easing: Easing.out(Easing.cubic)});
   const heroLand = landing(f, fps, 0, 12, GROUND - 125 - 500, GROUND - 125);
@@ -184,9 +182,13 @@ const Scene2: React.FC = () => {
             const p = (f - (lf - FALL)) / FALL;
             return <Meteor key={i} x={m.x + 520 * (1 - p)} y={GROUND - 40 - 1000 * (1 - p)} size={70} angle={180 + 62.5} />;
           })}
+          <circle cx={540} cy={GROUND - 110} r={interpolate(f, [JB + 10, MR + 10], [0, 230], {...clamp, easing: Easing.out(Easing.cubic)}) * (1 + 0.03 * Math.sin(f / 6))} fill="#3D2AA0" opacity={0.85} />
           <CrowdLayer f={f} inAt={MR} />
-          <Hero y={heroLand.y} expression={f < JB ? 'calm' : f < MR ? 'look' : 'strained'} look={{x: 0.6, y: -1}}
-            squash={(f < 20 ? heroLand.squash : breathe(f, fps)) * pulse(f, fps, JB, 0.12)} blink={blinkAt(f, 75, 30)} />
+          {/* everything shakes, the hero does not: it glances up once, then closes its eyes and breathes */}
+          <g transform={`translate(${-shake} ${-shake * 0.4})`}>
+            <Hero y={heroLand.y} expression={f >= JB && f < JB + 14 ? 'look' : 'calm'} look={{x: 0.6, y: -1}}
+              squash={f < 20 ? heroLand.squash : breathe(f, fps, 1.6, 0, 0.04)} blink={blinkAt(f, 75, 30)} />
+          </g>
         </g>
       </svg>
     </AbsoluteFill>
@@ -312,27 +314,42 @@ export const Zh01LifeSometimesHard: React.FC = () => (
       font={FONT}
       top={240}
       phases={[
-        {from: 0, main: '生活偶尔很难', sub: '悲观者 vs 乐观者'},
-        {from: S2.from, main: '生活偶尔很难', sub: '哪怕明天就是末日'},
-        {from: S3.from, main: '生活偶尔很难', sub: '今夜也要种满莲花'},
+        {from: 0, main: '就算明天是末日', sub: '今晚你会做什么？'},
+        {from: S3.from, main: '就算明天是末日', sub: '今夜也要种满莲花'},
         {from: S4.from, main: '三个“不问”', sub: '过去 · 现在 · 未来'},
         {from: at(13.45) + 4, main: '生活偶尔很难', sub: '也要在园中种满莲花'},
       ]}
     />
     <ZhSubs
       top={1500}
-      end={at(13.45) + 10}
+      end={S4.from + 1}
       chunks={[
         {at: 0, text: '悲观者永远正确', hl: '永远正确'},
         {at: at(1.34), text: '乐观者总是在进步', hl: '总是在进步'},
         {at: at(2.66), text: '佛教里边有一句话说得特别好'},
         {at: at(4.34), text: '即便明天是世界末日', hl: '世界末日'},
         {at: at(6.12), text: '今夜我也要在园中种满莲花', hl: '种满莲花'},
-        {at: at(8.56), text: '成熟的人不问过去', hl: '过去'},
-        {at: at(10.18), text: '睿智的人不问现在', hl: '现在'},
-        {at: at(11.74), text: '豁达的人不问未来', hl: '未来'},
       ]}
     />
     <VoiceTrack tl={tl} fps={FPS} />
+    <Audio src={staticFile('audio/zh01-life-sometimes-hard/music.wav')} volume={0.2} />
+    {/* S01 */}
+    <Sfx name="pop" at={at(0.54)} volume={0.35} />
+    <Sfx name="pop" at={at(1.9)} volume={0.35} />
+    {HOPS.map((h, i) => <Sfx key={i} name="pluck" at={S1.from + h} volume={0.18} />)}
+    <Sfx name="whoosh" at={S2.from - 10} volume={0.35} />
+    {/* S02 */}
+    {METEORS.map((m, i) => <Sfx key={i} name="thud" at={m.land} volume={0.45} />)}
+    <Sfx name="pop" at={at(5.34)} volume={0.25} />
+    {/* S03 */}
+    {LOTUSES.map((l, i) => <Sfx key={i} name="pop" at={S3.from + Math.round(l.t * FPS)} volume={0.2} />)}
+    <Sfx name="whoosh" at={S4.from - 12} volume={0.35} />
+    {/* S04–S06 */}
+    <Sfx name="chime" at={S4.from + 2} volume={0.28} />
+    <Sfx name="whoosh" at={at(10.07) - 6} volume={0.22} />
+    <Sfx name="chime" at={at(10.07)} volume={0.28} />
+    <Sfx name="whoosh" at={at(11.54) - 6} volume={0.22} />
+    <Sfx name="chime" at={at(11.54)} volume={0.28} />
+    {[14, 20, 26, 30].map((d, i) => <Sfx key={i} name="pop" at={at(11.54) + d} volume={0.18} />)}
   </AbsoluteFill>
 );
