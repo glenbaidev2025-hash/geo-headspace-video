@@ -303,7 +303,8 @@ const Scene4: React.FC = () => {
   );
 };
 
-export const Zh01LifeSometimesHard: React.FC = () => (
+/** `music={false}` renders the version without background music (voice + SFX only). */
+export const Zh01LifeSometimesHard: React.FC<{music?: boolean}> = ({music = true}) => (
   <AbsoluteFill style={{backgroundColor: C.offWhite}}>
     <Sequence {...S1}><Scene1 /></Sequence>
     <Sequence {...S2}><Scene2 /></Sequence>
@@ -332,7 +333,7 @@ export const Zh01LifeSometimesHard: React.FC = () => (
       ]}
     />
     <VoiceTrack tl={tl} fps={FPS} />
-    <Audio src={staticFile('audio/zh01-life-sometimes-hard/music.wav')} volume={0.2} />
+    {music && <Audio src={staticFile('audio/zh01-life-sometimes-hard/music.wav')} volume={0.2} />}
     {/* S01 */}
     <Sfx name="pop" at={at(0.54)} volume={0.35} />
     <Sfx name="pop" at={at(1.9)} volume={0.35} />
