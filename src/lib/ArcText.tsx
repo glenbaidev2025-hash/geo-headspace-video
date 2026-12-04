@@ -16,6 +16,15 @@ type Props = {
   stagger?: number; // frames between glyphs
 };
 
+const glyphWeight = (ch: string) => {
+  if (/[\u2E80-\u9FFF\uFF00-\uFFEF]/.test(ch)) return 1;
+  if (ch === ' ') return 0.55;
+  if ("'.,:;!-·".includes(ch)) return 0.45;
+  if ('Iil'.includes(ch)) return 0.55;
+  if ('MWmw'.includes(ch)) return 1.3;
+  return 1;
+};
+
 /** Text laid out along a circle; glyphs pop in one after another. */
 export const ArcText: React.FC<Props> = ({
   text, cx, cy, r, start, fontSize = 76, color = C.night, fontFamily = FONT, spacingDeg = 10.5, centerDeg = -90, stagger = 2,
@@ -24,11 +33,15 @@ export const ArcText: React.FC<Props> = ({
   const {fps} = useVideoConfig();
   const chars = [...text];
   const bottom = centerDeg > 0; // text on the lower arc reads left→right, upright
-  const span = spacingDeg * (chars.length - 1);
+  // Proportional spacing: CJK glyphs are all 1; narrow Latin glyphs (I ' . -) take less arc, wide ones (M W) more.
+  const wgt = chars.map(glyphWeight);
+  const offs: number[] = [0];
+  for (let i = 1; i < chars.length; i++) offs.push(offs[i - 1] + (spacingDeg * (wgt[i - 1] + wgt[i])) / 2);
+  const span = offs[offs.length - 1];
   return (
     <g>
       {chars.map((ch, i) => {
-        const deg = bottom ? centerDeg + span / 2 - spacingDeg * i : centerDeg - span / 2 + spacingDeg * i;
+        const deg = bottom ? centerDeg + span / 2 - offs[i] : centerDeg - span / 2 + offs[i];
         const rad = (deg * Math.PI) / 180;
         const x = cx + r * Math.cos(rad);
         const y = cy + r * Math.sin(rad);

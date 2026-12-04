@@ -7,7 +7,8 @@ Sections follow the scene windows (seconds from video start, incl. the 0.5 s lea
   C 6.55–8.99  rising arpeggio (planting lotuses, the turn)
   D 8.99–end   warm pad + slow melody, resolves on the last line
 
-Usage: python3 scripts/music_zh01.py   -> public/audio/zh01-life-sometimes-hard/music.wav
+Usage: python3 scripts/music_zh01.py [slug]   -> public/audio/<slug>/music.wav (default zh01-life-sometimes-hard)
+Works for any language version of this video: sections follow that version's timeline.
 """
 import json
 import wave
@@ -17,7 +18,8 @@ import numpy as np
 
 SR = 44100
 ROOT = Path(__file__).resolve().parent.parent
-SLUG = "zh01-life-sometimes-hard"
+import sys
+SLUG = sys.argv[1] if len(sys.argv) > 1 else "zh01-life-sometimes-hard"
 tl = json.loads((ROOT / "public" / "audio" / SLUG / "timeline.json").read_text())
 LEAD, TAIL = 0.5, 1.5
 TOTAL = LEAD + tl["total_s"] + TAIL
@@ -73,10 +75,11 @@ while t0 < B0 - 0.05:
 
 # B: drone (A minor), low notes every two beats
 add(B0, pad(["A2", "E3"], C0 - B0 + 0.4, attack=0.8, release=0.5), 0.5)
-for k, n in enumerate(["A3", "E3", "C4", "B3", "A3", "E3"]):
-    tt = B0 + k * BEAT * 1.0
-    if tt < C0 - 0.2:
-        add(tt, marimba(n, 1.2, 3.5), 0.28)
+low = ["A3", "E3", "C4", "B3", "A3", "E3"]
+k = 0
+while B0 + k * BEAT < C0 - 0.2:
+    add(B0 + k * BEAT, marimba(low[k % len(low)], 1.2, 3.5), 0.28)
+    k += 1
 
 # C: rising arpeggio F -> G -> C
 arp = ["F4", "A4", "C5", "F5", "G4", "B4", "D5", "G5", "C5", "E5", "G5", "C6"]
@@ -88,10 +91,10 @@ add(C0, pad(["F3", "C4"], D0 - C0 + 0.3, attack=0.4, release=0.3), 0.25)
 # D: warm pad + slow melody, final resolve
 add(D0, pad(["C3", "E3", "G3", "C4"], TOTAL - D0, attack=0.5, release=1.6), 0.4)
 mel = ["E5", "D5", "C5", "G4", "A4", "C5", "D5", "E5", "G5", "E5", "D5", "C5"]
-for k, n in enumerate(mel):
-    tt = D0 + k * BEAT
-    if tt < TOTAL - 1.8:
-        add(tt, marimba(n, 1.2, 4), 0.3)
+k = 0
+while D0 + k * BEAT < TOTAL - 1.8 - BEAT / 2:
+    add(D0 + k * BEAT, marimba(mel[k % len(mel)], 1.2, 4), 0.3)
+    k += 1
 add(TOTAL - 1.8, marimba("C5", 1.8, 2.2), 0.3)
 add(TOTAL - 1.8, marimba("E5", 1.8, 2.2), 0.22)
 add(TOTAL - 1.8, marimba("G5", 1.8, 2.2), 0.2)

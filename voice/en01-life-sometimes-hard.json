@@ -1,0 +1,17 @@
+{
+  "slug": "en01-life-sometimes-hard",
+  "source": "English version of zh01-life-sometimes-hard (translated from the Chinese subtitles)",
+  "model_id": "eleven_v4",
+  "voice_id": "JBFqnCBsd6RMkjVDRZzb",
+  "language_code": "en",
+  "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+  "gap_s": 0.3,
+  "segments": [
+    {"id": "S01", "text": "[calm, thoughtful] The pessimist is always right. [short pause] The optimist is always moving forward."},
+    {"id": "S02", "text": "[low, gentle voice] There's a beautiful saying in Buddhism: [short pause] even if the world ends tomorrow,"},
+    {"id": "S03", "text": "[hopeful] tonight, I'll still fill my garden with lotus flowers."},
+    {"id": "S04", "text": "[warm, reassuring] [slowly] The mature don't dwell on the past."},
+    {"id": "S05", "text": "[calm] The wise don't fret about the present."},
+    {"id": "S06", "text": "[warm, slowly] The open-hearted don't worry about the future."}
+  ]
+}

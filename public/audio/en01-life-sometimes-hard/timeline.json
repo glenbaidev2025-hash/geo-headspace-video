@@ -1,0 +1,55 @@
+{
+  "slug": "en01-life-sometimes-hard",
+  "gap_s": 0.3,
+  "total_s": 26.643,
+  "segments": [
+    {
+      "id": "S01",
+      "file": "audio/en01-life-sometimes-hard/S01.mp3",
+      "start_s": 0.0,
+      "duration_s": 6.113,
+      "text": "[calm, thoughtful] The pessimist is always right. [short pause] The optimist is always moving forward.",
+      "gap_after_s": 0.3
+    },
+    {
+      "id": "S02",
+      "file": "audio/en01-life-sometimes-hard/S02.mp3",
+      "start_s": 6.413,
+      "duration_s": 5.146,
+      "text": "[low, gentle voice] There's a beautiful saying in Buddhism: [short pause] even if the world ends tomorrow,",
+      "gap_after_s": 0.3
+    },
+    {
+      "id": "S03",
+      "file": "audio/en01-life-sometimes-hard/S03.mp3",
+      "start_s": 11.859,
+      "duration_s": 3.788,
+      "text": "[hopeful] tonight, I'll still fill my garden with lotus flowers.",
+      "gap_after_s": 0.3
+    },
+    {
+      "id": "S04",
+      "file": "audio/en01-life-sometimes-hard/S04.mp3",
+      "start_s": 15.947,
+      "duration_s": 3.082,
+      "text": "[warm, reassuring] [slowly] The mature don't dwell on the past.",
+      "gap_after_s": 0.3
+    },
+    {
+      "id": "S05",
+      "file": "audio/en01-life-sometimes-hard/S05.mp3",
+      "start_s": 19.329,
+      "duration_s": 2.926,
+      "text": "[calm] The wise don't fret about the present.",
+      "gap_after_s": 0.3
+    },
+    {
+      "id": "S06",
+      "file": "audio/en01-life-sometimes-hard/S06.mp3",
+      "start_s": 22.555,
+      "duration_s": 3.788,
+      "text": "[warm, slowly] The open-hearted don't worry about the future.",
+      "gap_after_s": 0.3
+    }
+  ]
+}
