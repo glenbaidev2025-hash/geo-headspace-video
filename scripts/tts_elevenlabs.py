@@ -75,7 +75,7 @@ def concat(files: list, out: Path) -> None:
     inputs, filters = [], []
     for i, (f, gap) in enumerate(files):
         inputs += ["-i", str(f)]
-        filters.append(f"[{i}:a]apad=pad_dur={gap}[a{i}]")
+        filters.append(f"[{i}:a]apad=pad_dur={max(0.0, gap)}[a{i}]")
     chain = "".join(f"[a{i}]" for i in range(len(files)))
     fc = ";".join(filters) + f";{chain}concat=n={len(files)}:v=0:a=1[out]"
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", fc, "-map", "[out]", str(out)], check=True)

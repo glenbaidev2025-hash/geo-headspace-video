@@ -1,0 +1,38 @@
+{
+  "slug": "zh01-life-sometimes-hard",
+  "source": "user-recorded voiceover (生活偶尔很难_audio.wav), split per sentence",
+  "language_code": "zh",
+  "gap_s": 0,
+  "segments": [
+    {
+      "id": "S01",
+      "text": "悲观者永远正确，乐观者总是在进步。",
+      "gap_after_s": -0.044
+    },
+    {
+      "id": "S02",
+      "text": "佛教里边有一句话说得特别好，说即便明天是世界末日，",
+      "gap_after_s": -0.044
+    },
+    {
+      "id": "S03",
+      "text": "今夜我也要在园中种满莲花。",
+      "gap_after_s": -0.042
+    },
+    {
+      "id": "S04",
+      "text": "成熟的人不问过去，",
+      "gap_after_s": -0.04
+    },
+    {
+      "id": "S05",
+      "text": "睿智的人不问现在，",
+      "gap_after_s": -0.045
+    },
+    {
+      "id": "S06",
+      "text": "豁达的人不问未来。",
+      "gap_after_s": -0.023
+    }
+  ]
+}

@@ -14,7 +14,7 @@ export type BannerPhase = {
  * and a big high-contrast hook. Phase changes are hard cuts with a small pop — the first phase is fully
  * visible on frame 0 so the first frame works as the cover.
  */
-export const TopBanner: React.FC<{tag: string; phases: BannerPhase[]; top?: number; height?: number}> = ({tag, phases, top = 250, height = 250}) => {
+export const TopBanner: React.FC<{tag: string; phases: BannerPhase[]; top?: number; height?: number; font?: string}> = ({tag, phases, top = 250, height = 250, font = FONT_JA}) => {
   const f = useCurrentFrame();
   const {fps, width: W} = useVideoConfig();
   let idx = 0;
@@ -29,13 +29,13 @@ export const TopBanner: React.FC<{tag: string; phases: BannerPhase[]; top?: numb
       <div style={{position: 'absolute', inset: 0, top: 12, left: 12, borderRadius: 44, background: C.charcoalShade}} />
       <div style={{position: 'absolute', inset: 0, borderRadius: 44, background: C.charcoal}} />
       <div style={{position: 'absolute', top: -30, left: 0, width: '100%', textAlign: 'center'}}>
-        <span style={{display: 'inline-block', padding: '8px 30px', borderRadius: 40, background: C.yellow, color: C.ink, fontFamily: FONT_JA, fontWeight: 900, fontSize: 40, letterSpacing: 1}}>
+        <span style={{display: 'inline-block', padding: '8px 30px', borderRadius: 40, background: C.yellow, color: C.ink, fontFamily: font, fontWeight: 900, fontSize: 40, letterSpacing: 1}}>
           {tag}
         </span>
       </div>
       <div style={{position: 'absolute', top: 46, width: '100%', textAlign: 'center', transform: `scale(${s})`}}>
-        <div style={{fontFamily: FONT_JA, fontWeight: 900, fontSize: p.mainSize ?? 86, lineHeight: 1.15, color: C.yellow}}>{p.main}</div>
-        {p.sub && <div style={{marginTop: 14, fontFamily: FONT_JA, fontWeight: 900, fontSize: 58, lineHeight: 1.2, color: '#FFFFFF'}}>{p.sub}</div>}
+        <div style={{fontFamily: font, fontWeight: 900, fontSize: p.mainSize ?? 86, lineHeight: 1.15, color: C.yellow}}>{p.main}</div>
+        {p.sub && <div style={{marginTop: 14, fontFamily: font, fontWeight: 900, fontSize: 58, lineHeight: 1.2, color: '#FFFFFF'}}>{p.sub}</div>}
       </div>
     </div>
   );
